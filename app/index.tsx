@@ -149,6 +149,7 @@ export default function HomeScreen() {
 
       <View style={styles.row}>
         <TextInput
+          placeholderTextColor="#868686ff"
           style={styles.input}
           placeholder="Enter a task"
           value={text}
@@ -162,6 +163,7 @@ export default function HomeScreen() {
       <FlatList
         data={tasks}
         keyExtractor={(item) => item.id}
+         contentContainerStyle={{ paddingHorizontal: 14 }}
         ListEmptyComponent={<Text style={styles.empty}>No tasks yet — add one above.</Text>}
         renderItem={({ item }) => (
           <View style={styles.task}>
@@ -214,9 +216,9 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: "#fff" },
+  container: { flex: 1, padding: 20, backgroundColor: "#fff", paddingHorizontal: 20, },
   title: { fontSize: 28, fontWeight: "bold", marginBottom: 16, textAlign: "center", alignSelf: "center" },
-  row: { flexDirection: "row", gap: 10, marginBottom: 16, alignItems: "center" },
+  row: { flexDirection: "row", gap: 10, marginBottom: 16, alignItems: "center", paddingHorizontal: 14, },
   input: { flex: 1, borderWidth: 1, borderColor: "#ccc", padding: 10, borderRadius: 8 },
   empty: { textAlign: "center", color: "#666", marginTop: 24 },
   task: {
